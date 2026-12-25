@@ -1,0 +1,10 @@
+#!name=杭州燃气 Cookie 自动同步
+#!desc=打开微信「每日用气」自动捕获凭证，并通过本机接口无感同步给 Scriptable 小组件
+#!system=ios
+
+[Script]
+hzgas-capture = type=http-request,pattern=^https:\/\/ht-service\.hzgas\.cn\/card_no\/OnlineService\/transferSystem\/queryMeterDate,script-path=https://raw.githubusercontent.com/<用户名>/<仓库名>/main/surge/hzgas_sync.js,requires-body=false,timeout=5
+hzgas-bridge = type=http-request,pattern=^https:\/\/ht-service\.hzgas\.cn\/__hzgas_surge_sync,script-path=https://raw.githubusercontent.com/<用户名>/<仓库名>/main/surge/hzgas_sync.js,requires-body=false,timeout=5
+
+[MITM]
+hostname = %APPEND% ht-service.hzgas.cn
